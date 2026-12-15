@@ -18,9 +18,15 @@ return {
     ----------------------------------------------------------------
     -- CREATURES  (pool: Scripts/pools.lua, 51 creatures)
     ----------------------------------------------------------------
-    -- Bosses can be rolled as the random replacement for normal spawns.
-    -- Chaotic. Off by default.
-    AllowBossesInPool = false,
+    -- BOSSES are never swapped into something else. Two switches, both OFF
+    -- by default; set them to true to turn them on:
+    --   BossesInMix = true          bosses can come out of swaps. The goshawk
+    --                               and adult rufous then appear at their rare
+    --                               chance (RareCreatures), other bosses at
+    --                               normal odds.
+    --   RandomizeBossColors = true  bosses get random colors too.
+    BossesInMix = false,
+    RandomizeBossColors = false,
     Bosses = {
         "BP_SpiderMom", "BP_WaspQueen", "BP_WyrdWeaver",
         "BP_Albino_Scorpion_Comp_Wyrdweaver", "BP_FrogAncient",
@@ -41,7 +47,8 @@ return {
     },
 
     -- Rare creatures: the chance (0.0025 = 0.25%) that a random pick is this
-    -- creature. Every other creature shares the rest evenly.
+    -- creature. Every other creature shares the rest evenly. The two below are
+    -- bosses, so they only appear when BossesInMix = true.
     -- Keys are part of the class path.
     -- No streaks: the same creature can't come up again within this many
     -- swaps, and every type comes up once before any type comes up twice.

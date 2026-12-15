@@ -207,14 +207,9 @@ local function creatureAllowedInPool(path)
     if has(path:match("[^/]+$"), CreatureJunk) then return false end
     if has(path, Config.CreatureExclude) then return false end
     if has(path, Config.ColorOnlyCreatures) then return false end
-    if isBoss(path) and not Config.AllowBossesInPool then
-        -- a boss listed in RareCreatures (the goshawk) may still be picked,
-        -- but only through its own rare chance
-        for key in pairs(Config.RareCreatures or {}) do
-            if path:find(key, 1, true) then return true end
-        end
-        return false
-    end
+    -- bosses only come out of swaps when Config.BossesInMix is true; those in
+    -- RareCreatures (goshawk, adult rufous) then only at their rare chance
+    if isBoss(path) and not (Config.BossesInMix or Config.AllowBossesInPool) then return false end
     return true
 end
 
@@ -1947,7 +1942,7 @@ local function sweepOriginals()
         if not Ended[addr] and valid(g.actor) then
             local tamed = isTamed(g.actor)
             if not tamed then
-                local colorOnly = has(g.path, Config.ColorOnlyCreatures)
+                local colorOnly = isBoss(g.path) or has(g.path, Config.ColorOnlyCreatures)
                 local swap = not colorOnly and Config.RandomizeCreatures
                 local color = ColorsOn and not swap
                 if swap or color then
@@ -2401,7 +2396,11 @@ RegisterBeginPlayPostHook(function(ctx)
     _G.__SeenSpawned = _G.__SeenSpawned or {}
     __SeenSpawned[path] = true
     if not Enabled then return end
-    if isBoss(path) or has(path, Config.CreatureExclude) then return end
+    if has(path, Config.CreatureExclude) then return end
+    -- bosses are never swapped; they only get random colors when
+    -- Config.RandomizeBossColors is true
+    local boss = isBoss(path)
+    if boss and not Config.RandomizeBossColors then return end
     if inGrace() then
         -- loaded with the world: handled when the grace ends (pets skipped then)
         if not ours then GraceCreatures[addr] = { actor = actor, path = path } end
@@ -2426,7 +2425,7 @@ RegisterBeginPlayPostHook(function(ctx)
         return
     end
     -- color-only creatures (tutorial ants): never swapped, no extras
-    local colorOnly = has(path, Config.ColorOnlyCreatures)
+    local colorOnly = boss or has(path, Config.ColorOnlyCreatures)
     local swap = not colorOnly and Config.RandomizeCreatures and math.random() <= Config.CreatureChance
     local extra = not colorOnly and math.random() < (Config.ExtraCreatureChance or 0)
     local color = ColorsOn and not swap   -- a swapped-in creature gets colored itself

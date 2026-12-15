@@ -32,12 +32,15 @@ CREATURES
   shuffled deck: every type comes up once before any comes up twice, and the
   same creature never comes up twice within 8 swaps. About a minute after you
   load a world, every creature type in the pool can turn up anywhere.
-- Never swapped, and never picked as a replacement (bosses):
-  Spider Mom, Wasp Queen, WyrdWeaver and its albino scorpion, Ancient Frog,
-  Rhino Beetle, Albino Spider, King Stag Beetle, Albino Whip Spider,
-  Spider Boss, Goshawk, adult Rufous-bellied Tit.
-- The Goshawk and the adult Rufous-bellied Tit are never swapped, but any
-  swap has a 0.2% chance to become one of them (they're very strong).
+- Bosses are never swapped: Spider Mom, Wasp Queen, WyrdWeaver and its
+  albino scorpion, Ancient Frog, Rhino Beetle, Albino Spider, King Stag
+  Beetle, Albino Whip Spider, Spider Boss, Goshawk, adult Rufous-bellied Tit.
+- Two boss options, OFF by default. Turn one on by setting it to true in
+  Scripts\config.lua (then restart the game):
+    BossesInMix = true          bosses can come out of swaps (Goshawk and
+                                adult Rufous-bellied Tit at 0.2% each,
+                                other bosses at normal odds)
+    RandomizeBossColors = true  bosses get random colors too
 - Your pets (tamed, ridden or stabled creatures) are never touched.
 - Tutorial ants stay ants but get random colors.
 - Story companions and ghosts are left alone.

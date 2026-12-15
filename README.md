@@ -9,7 +9,7 @@ A UE4SS mod for **Smalland: Survive the Wilds** that randomizes creatures, item 
 - **Random harvest drops.** Items that drop from harvesting (sprouts, twigs, sorrel, stone, flint, scrap metal, pyrite...) become random items. Items you drop from your inventory never change. Armor, weapons, tools and schematics are 75% less likely than other items.
 - **Random colors.** Every color setting on a creature gets its own random color, from 12 color families with equal odds (red, orange, yellow, lime, green, teal, cyan, blue, indigo, purple, magenta, pink). A creature's colors never match, and tamed creatures keep their colors.
 - **Item wipe.** Every 10 minutes, loose item drops on the floor are deleted, with the game's own on-screen warning one minute before: "Item drops will be deleted in 1 minute".
-- **Safe.** Pets (tamed, ridden or stabled) are never touched. Bosses stay bosses. Creatures don't spawn inside cliffs, trees or walls, and creatures stuck in their spawn hole are moved out.
+- **Safe.** Pets (tamed, ridden or stabled) are never touched. Bosses are never swapped, and by default they don't come out of swaps or get random colors (both can be turned on in `config.lua`). Creatures don't spawn inside cliffs, trees or walls, and creatures stuck in their spawn hole are moved out.
 
 ## Install
 
@@ -30,9 +30,16 @@ A UE4SS mod for **Smalland: Survive the Wilds** that randomizes creatures, item 
 
 ## Bosses
 
-These are never swapped and never come out of a swap: Spider Mom, Wasp Queen, WyrdWeaver and its Albino Scorpion, Ancient Frog, Rhino Beetle, Albino Spider, King Stag Beetle, Albino Whip Spider, Spider Boss.
+Bosses are never swapped into something else. Two options for them are **off by default**:
 
-The **Goshawk** and the **adult Rufous-bellied Tit** are never swapped either, but any swap has a 0.2% chance to become one of them.
+| Setting in `SmallandRandomizer/Scripts/config.lua` | When set to `true` |
+| --- | --- |
+| `BossesInMix = false` | Bosses can come out of swaps. The Goshawk and the adult Rufous-bellied Tit appear at their rare chance (0.2% each, see `RareCreatures`), and the other bosses at normal odds. |
+| `RandomizeBossColors = false` | Bosses get random colors too (they're still never swapped). |
+
+To turn one on, open `config.lua`, change `false` to `true`, and restart the game.
+
+Bosses: Spider Mom, Wasp Queen, WyrdWeaver and its Albino Scorpion, Ancient Frog, Rhino Beetle, Albino Spider, King Stag Beetle, Albino Whip Spider, Spider Boss, Goshawk, adult Rufous-bellied Tit (the chick is not a boss).
 
 ## Settings
 
