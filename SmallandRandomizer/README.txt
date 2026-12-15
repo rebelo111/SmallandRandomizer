@@ -41,8 +41,8 @@ OPTIONAL FEATURES (OFF BY DEFAULT)
 Turn one on by setting it to true in Scripts\config.lua, then restart:
   RandomizeColors = true   every creature gets random colors (F8 in game
                            also turns colors on/off)
-  BossesInMix = true       bosses can come out of swaps, each at 0.2%
-                           (the goshawk's chance; change with BossChance)
+  BossesInMix = true       bosses can come out of swaps: every boss spawns
+                           at a 0.2% chance (change with BossChance)
 
 - Your pets (tamed, ridden or stabled creatures) are never touched.
 - Tutorial ants stay ants but get random colors.

@@ -455,8 +455,8 @@ end
 
 -- Rare creatures (Config.RareCreatures) get their own small chance;
 -- everything else shares the rest evenly.
--- With BossesInMix on, every boss is a rare spawn at Config.BossChance
--- (the goshawk's chance) unless RareCreatures already lists it.
+-- With BossesInMix on, every boss spawns at a 0.2% chance
+-- (Config.BossChance) unless RareCreatures already lists it.
 if Config.BossesInMix or Config.AllowBossesInPool then
     Config.RareCreatures = Config.RareCreatures or {}
     for _, b in ipairs(Config.Bosses or {}) do

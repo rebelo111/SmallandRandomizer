@@ -20,8 +20,8 @@ return {
     ----------------------------------------------------------------
     -- BOSSES are never swapped into something else and keep their colors.
     -- BossesInMix (OFF by default): set to true to let bosses come out of
-    -- swaps. Every boss then appears at BossChance (0.002 = 0.2%, the
-    -- goshawk's chance) unless RareCreatures gives it its own chance.
+    -- swaps. Every boss then spawns at a 0.2% chance (BossChance = 0.002)
+    -- unless RareCreatures gives it its own chance.
     BossesInMix = false,
     BossChance = 0.002,
     Bosses = {

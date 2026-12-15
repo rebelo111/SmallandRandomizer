@@ -6,7 +6,7 @@ A UE4SS mod for **Smalland: Survive the Wilds** that randomizes creatures, item 
 
 ### 1.1
 - **Random colors are off by default.** Set `RandomizeColors = true` in `config.lua` (or press F8 in game) to turn them on.
-- **Bosses stay out of the mix by default.** The Goshawk and the adult Rufous-bellied Tit are now bosses too. Set `BossesInMix = true` and every boss can come out of a swap at a rare 0.2% chance (`BossChance`).
+- **Bosses stay out of the mix by default.** The Goshawk and the adult Rufous-bellied Tit are now bosses too. Set `BossesInMix = true` and every boss spawns at a 0.2% chance (`BossChance`).
 - **Bosses are never recolored or swapped.**
 
 ### 1.0
@@ -47,11 +47,11 @@ These are **off** unless you set them to `true` in `SmallandRandomizer/Scripts/c
 | Setting | When set to `true` |
 | --- | --- |
 | `RandomizeColors = false` | Every creature gets random colors (fur, skin, feathers, glow). F8 also turns colors on/off in game. |
-| `BossesInMix = false` | Bosses can come out of swaps, each at a rare 0.2% chance (the same as the Goshawk; change it with `BossChance`). |
+| `BossesInMix = false` | Bosses can come out of swaps: every boss spawns at a 0.2% chance (change it with `BossChance`). |
 
 ## Bosses
 
-Bosses are never swapped into something else and keep their own colors: Spider Mom, Wasp Queen, WyrdWeaver and its Albino Scorpion, Ancient Frog, Rhino Beetle, Albino Spider, King Stag Beetle, Albino Whip Spider, Spider Boss, Goshawk, adult Rufous-bellied Tit (the chick is not a boss). With `BossesInMix = true`, each one can come out of a swap at 0.2%.
+Bosses are never swapped into something else and keep their own colors: Spider Mom, Wasp Queen, WyrdWeaver and its Albino Scorpion, Ancient Frog, Rhino Beetle, Albino Spider, King Stag Beetle, Albino Whip Spider, Spider Boss, Goshawk, adult Rufous-bellied Tit (the chick is not a boss). With `BossesInMix = true`, every boss spawns at a 0.2% chance.
 
 ## Settings
 

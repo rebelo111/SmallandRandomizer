@@ -3,7 +3,7 @@
 ## 1.1
 
 - The Goshawk and the adult Rufous-bellied Tit are listed as bosses, so they're never swapped.
-- Bosses no longer come out of swaps by default. Setting `BossesInMix = true` lets them, and then **every boss** appears at the Goshawk's rare chance (0.2%, set with `BossChance`). This replaces `AllowBossesInPool`, which still works.
+- Bosses no longer come out of swaps by default. Setting `BossesInMix = true` lets them, and then **every boss spawns at a 0.2% chance** (set with `BossChance`). This replaces `AllowBossesInPool`, which still works.
 - Random colors are now **off by default**. Set `RandomizeColors = true` in `config.lua` to turn them on, or press F8 in game.
 - Bosses are never recolored.
 - The README explains how to turn these options on in `config.lua`.
