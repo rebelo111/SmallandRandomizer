@@ -1,0 +1,9 @@
+# files the mod creates while it runs
+SmallandRandomizer/never_load.txt
+SmallandRandomizer/child_creatures.txt
+SmallandRandomizer/child_parents.txt
+SmallandRandomizer/discovered_creatures.txt
+SmallandRandomizer/discovered_items.txt
+SmallandRandomizer/loading_now.txt
+SmallandRandomizer/dump_request.txt
+*.bak
