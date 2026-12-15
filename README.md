@@ -2,6 +2,18 @@
 
 A UE4SS mod for **Smalland: Survive the Wilds** that randomizes creatures, item drops from harvesting and creature colors.
 
+## What's new
+
+### 1.1
+- **Random colors are off by default.** Set `RandomizeColors = true` in `config.lua` (or press F8 in game) to turn them on.
+- **Bosses stay out of the mix by default.** The Goshawk and the adult Rufous-bellied Tit are now bosses too. Set `BossesInMix = true` and every boss can come out of a swap at a rare 0.2% chance (`BossChance`).
+- **Bosses are never recolored or swapped.**
+
+### 1.0
+- First release: random creatures (about 70 types, even odds, no repeats within 8 swaps), random harvest drops, random colors, a 10-minute item wipe with an on-screen warning, crash fixes for child creatures, and lag fixes.
+
+Full details are in [CHANGELOG.md](CHANGELOG.md).
+
 ## Features
 
 - **Random creatures.** Every wild creature that spawns is swapped for a random one. Picks are dealt from a shuffled deck: every creature type comes up once before any comes up twice, and the same creature never comes up twice within 8 swaps.
