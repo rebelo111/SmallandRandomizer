@@ -455,6 +455,19 @@ end
 
 -- Rare creatures (Config.RareCreatures) get their own small chance;
 -- everything else shares the rest evenly.
+-- With BossesInMix on, every boss is a rare spawn at Config.BossChance
+-- (the goshawk's chance) unless RareCreatures already lists it.
+if Config.BossesInMix or Config.AllowBossesInPool then
+    Config.RareCreatures = Config.RareCreatures or {}
+    for _, b in ipairs(Config.Bosses or {}) do
+        local listed = false
+        for key in pairs(Config.RareCreatures) do
+            if key:find(b, 1, true) or b:find(key, 1, true) then listed = true break end
+        end
+        if not listed then Config.RareCreatures[b] = Config.BossChance or 0.002 end
+    end
+end
+
 local function rareChance(path)
     for key, chance in pairs(Config.RareCreatures or {}) do
         if path:find(key, 1, true) then return chance end
@@ -2397,10 +2410,9 @@ RegisterBeginPlayPostHook(function(ctx)
     __SeenSpawned[path] = true
     if not Enabled then return end
     if has(path, Config.CreatureExclude) then return end
-    -- bosses are never swapped; they only get random colors when
-    -- Config.RandomizeBossColors is true
+    -- bosses are never swapped or recolored
     local boss = isBoss(path)
-    if boss and not Config.RandomizeBossColors then return end
+    if boss then return end
     if inGrace() then
         -- loaded with the world: handled when the grace ends (pets skipped then)
         if not ours then GraceCreatures[addr] = { actor = actor, path = path } end

@@ -4,7 +4,7 @@ A UE4SS Lua mod for Smalland: Survive the Wilds.
 
 - Every wild creature that spawns becomes a random creature.
 - Items that drop from harvesting become random items.
-- Random colors on every creature (F8 to turn on/off).
+- Random colors on every creature (off by default; F8 or RandomizeColors).
 - 50% more creature spawns.
 
 REQUIREMENTS
@@ -23,7 +23,7 @@ INSTALL
 HOTKEYS
 Ctrl+Shift+R  turn the mod on/off
 Ctrl+Shift+T  show status in the UE4SS log
-F8            random creature colors on/off
+F8            random creature colors on/off (off by default)
 Ctrl+Shift+D  log details of the nearest wild creature (for bug reports)
 Ctrl+Shift+N  show a test on-screen message
 
@@ -32,15 +32,18 @@ CREATURES
   shuffled deck: every type comes up once before any comes up twice, and the
   same creature never comes up twice within 8 swaps. About a minute after you
   load a world, every creature type in the pool can turn up anywhere.
-- Bosses are never swapped: Spider Mom, Wasp Queen, WyrdWeaver and its
-  albino scorpion, Ancient Frog, Rhino Beetle, Albino Spider, King Stag
-  Beetle, Albino Whip Spider, Spider Boss, Goshawk, adult Rufous-bellied Tit.
-- Two boss options, OFF by default. Turn one on by setting it to true in
-  Scripts\config.lua (then restart the game):
-    BossesInMix = true          bosses can come out of swaps (Goshawk and
-                                adult Rufous-bellied Tit at 0.2% each,
-                                other bosses at normal odds)
-    RandomizeBossColors = true  bosses get random colors too
+- Bosses are never swapped or recolored: Spider Mom, Wasp Queen, WyrdWeaver
+  and its albino scorpion, Ancient Frog, Rhino Beetle, Albino Spider, King
+  Stag Beetle, Albino Whip Spider, Spider Boss, Goshawk, adult
+  Rufous-bellied Tit.
+
+OPTIONAL FEATURES (OFF BY DEFAULT)
+Turn one on by setting it to true in Scripts\config.lua, then restart:
+  RandomizeColors = true   every creature gets random colors (F8 in game
+                           also turns colors on/off)
+  BossesInMix = true       bosses can come out of swaps, each at 0.2%
+                           (the goshawk's chance; change with BossChance)
+
 - Your pets (tamed, ridden or stabled creatures) are never touched.
 - Tutorial ants stay ants but get random colors.
 - Story companions and ghosts are left alone.

@@ -18,15 +18,12 @@ return {
     ----------------------------------------------------------------
     -- CREATURES  (pool: Scripts/pools.lua, 51 creatures)
     ----------------------------------------------------------------
-    -- BOSSES are never swapped into something else. Two switches, both OFF
-    -- by default; set them to true to turn them on:
-    --   BossesInMix = true          bosses can come out of swaps. The goshawk
-    --                               and adult rufous then appear at their rare
-    --                               chance (RareCreatures), other bosses at
-    --                               normal odds.
-    --   RandomizeBossColors = true  bosses get random colors too.
+    -- BOSSES are never swapped into something else and keep their colors.
+    -- BossesInMix (OFF by default): set to true to let bosses come out of
+    -- swaps. Every boss then appears at BossChance (0.002 = 0.2%, the
+    -- goshawk's chance) unless RareCreatures gives it its own chance.
     BossesInMix = false,
-    RandomizeBossColors = false,
+    BossChance = 0.002,
     Bosses = {
         "BP_SpiderMom", "BP_WaspQueen", "BP_WyrdWeaver",
         "BP_Albino_Scorpion_Comp_Wyrdweaver", "BP_FrogAncient",
@@ -65,7 +62,9 @@ return {
     -- in the save file they are MC_R / MC_G / MC_B. Creatures whose materials
     -- only have a glow color (spiderlings, butterflies, black hornets,
     -- dragonflies...) keep their normal colors.
-    RandomizeColors = true,
+    -- OFF by default: set to true to give every creature random colors
+    -- (fur, skin, feathers, glow). F8 also turns colors on/off in game.
+    RandomizeColors = false,
     -- Every color setting on every part of a creature (body, fur, hair,
     -- skin, eyes, wings, glow) gets its own independent random color.
     -- false = keep the glow color normal.
